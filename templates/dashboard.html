@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Smart Railway{% endblock %}
+{% block page_title %}Operations Dashboard{% endblock %}
+{% block page_subtitle %}Monitor railway data, schedules, bookings, and live train health from one place.{% endblock %}
+{% block content %}
+<section class="metric-grid">
+    <article class="metric-card">
+        <p>Total Trains</p>
+        <h3>{{ metrics.total_trains }}</h3>
+    </article>
+    <article class="metric-card">
+        <p>Total Stations</p>
+        <h3>{{ metrics.total_stations }}</h3>
+    </article>
+    <article class="metric-card">
+        <p>Active Routes</p>
+        <h3>{{ metrics.active_routes }}</h3>
+    </article>
+    <article class="metric-card warning">
+        <p>Delayed Trains</p>
+        <h3>{{ metrics.delayed_trains }}</h3>
+    </article>
+    <article class="metric-card highlight">
+        <p>Live Train Count</p>
+        <h3>{{ metrics.live_train_count }}</h3>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Recent Bookings</h3>
+            <a class="button ghost" href="{{ url_for('bookings') }}">Open Module</a>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Passenger</th>
+                        <th>Train</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in recent_bookings %}
+                    <tr>
+                        <td>#{{ booking.id }}</td>
+                        <td>{{ booking.passenger_name }}</td>
+                        <td>{{ booking.train_name }}</td>
+                        <td>{{ booking.journey_date }}</td>
+                        <td><span class="table-badge">{{ booking.booking_status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Live Train Status</h3>
+            <a class="button ghost" href="{{ url_for('tracking') }}">View Tracking</a>
+        </div>
+        <div class="live-status-list">
+            {% for item in live_trains %}
+            <div class="live-status-item">
+                <div>
+                    <strong>{{ item.train_name }}</strong>
+                    <p>{{ item.train_number }}</p>
+                </div>
+                <div>
+                    <span class="table-badge">{{ item.status }}</span>
+                    <p>{{ item.delay_minutes }} min delay</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Live Tracking{% endblock %}
+{% block page_title %}Live Train Tracking Simulation{% endblock %}
+{% block page_subtitle %}JavaScript simulation updates the train state cards for demo-friendly live movement visuals.{% endblock %}
+{% block content %}
+<section class="tracking-grid" id="trackingGrid">
+    {% for item in tracking_rows %}
+    <article class="tracking-card" data-tracking-card data-id="{{ item.id }}">
+        <div class="tracking-head">
+            <div>
+                <h3>{{ item.train_name }}</h3>
+                <p>{{ item.train_number }} | {{ item.route_name }}</p>
+            </div>
+            <span class="table-badge" data-status>{{ item.status }}</span>
+        </div>
+        <div class="tracking-body">
+            <div>
+                <span>Current Station</span>
+                <strong data-current>{{ item.current_station }}</strong>
+            </div>
+            <div>
+                <span>Next Station</span>
+                <strong data-next>{{ item.next_station }}</strong>
+            </div>
+            <div>
+                <span>Delay Minutes</span>
+                <strong data-delay>{{ item.delay_minutes }}</strong>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h3>Tracking Table</h3></div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Train</th>
+                    <th>Route</th>
+                    <th>Current Station</th>
+                    <th>Next Station</th>
+                    <th>Status</th>
+                    <th>Delay</th>
+                </tr>
+            </thead>
+            <tbody id="trackingTableBody">
+                {% for item in tracking_rows %}
+                <tr data-tracking-row data-id="{{ item.id }}">
+                    <td>{{ item.train_number }} - {{ item.train_name }}</td>
+                    <td>{{ item.route_name }}</td>
+                    <td data-current>{{ item.current_station }}</td>
+                    <td data-next>{{ item.next_station }}</td>
+                    <td data-status>{{ item.status }}</td>
+                    <td data-delay>{{ item.delay_minutes }} min</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

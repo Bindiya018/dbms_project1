@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Passenger Management{% endblock %}
+{% block page_title %}Passenger Module{% endblock %}
+{% block page_subtitle %}Register passenger details for booking and ticket generation workflows.{% endblock %}
+{% block content %}
+<section class="content-grid two-column">
+    <div class="panel">
+        <div class="panel-header"><h3>Add Passenger</h3></div>
+        <form method="post" class="panel-form">
+            <div class="form-grid">
+                <label><span>Name</span><input type="text" name="passenger_name" required></label>
+                <label><span>Age</span><input type="number" name="age" min="1" max="120" required></label>
+                <label>
+                    <span>Gender</span>
+                    <select name="gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+                <label><span>Phone</span><input type="text" name="phone" required></label>
+                <label><span>Email</span><input type="email" name="email" required></label>
+            </div>
+            <button type="submit" class="button primary">Add Passenger</button>
+        </form>
+    </div>
+    <div class="panel">
+        <div class="panel-header"><h3>Search Passengers</h3></div>
+        <form method="get" class="search-form">
+            <input type="text" name="search" value="{{ search }}" placeholder="Search by passenger, phone, or email">
+            <button type="submit" class="button secondary">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h3>Passenger Records</h3></div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for passenger in passengers %}
+                <tr>
+                    <td>{{ passenger.passenger_name }}</td>
+                    <td>{{ passenger.age }}</td>
+                    <td>{{ passenger.gender }}</td>
+                    <td>{{ passenger.phone }}</td>
+                    <td>{{ passenger.email }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('delete_passenger', passenger_id=passenger.id) }}">
+                            <button type="submit" class="button danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No passenger records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

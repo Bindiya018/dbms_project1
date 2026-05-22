@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Station Management{% endblock %}
+{% block page_title %}Station Management{% endblock %}
+{% block page_subtitle %}Maintain railway stations with code, city, and state information.{% endblock %}
+{% block content %}
+<section class="content-grid two-column">
+    <div class="panel">
+        <div class="panel-header"><h3>{{ 'Update Station' if edit_station else 'Add Station' }}</h3></div>
+        <form method="post" action="{{ url_for('update_station', station_id=edit_station.id) if edit_station else url_for('stations') }}" class="panel-form">
+            <div class="form-grid">
+                <label><span>Station Name</span><input type="text" name="station_name" value="{{ edit_station.station_name if edit_station else '' }}" required></label>
+                <label><span>Station Code</span><input type="text" name="station_code" maxlength="5" value="{{ edit_station.station_code if edit_station else '' }}" required></label>
+                <label><span>City</span><input type="text" name="city" value="{{ edit_station.city if edit_station else '' }}" required></label>
+                <label><span>State</span><input type="text" name="state" value="{{ edit_station.state if edit_station else '' }}" required></label>
+            </div>
+            <button type="submit" class="button primary">{{ 'Update Station' if edit_station else 'Add Station' }}</button>
+            {% if edit_station %}
+            <a href="{{ url_for('stations') }}" class="button ghost">Cancel Edit</a>
+            {% endif %}
+        </form>
+    </div>
+    <div class="panel">
+        <div class="panel-header"><h3>Search Stations</h3></div>
+        <form method="get" class="search-form">
+            <input type="text" name="search" value="{{ search }}" placeholder="Search by name, code, city, or state">
+            <button type="submit" class="button secondary">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h3>Station Records</h3></div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Code</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for station in stations %}
+                <tr>
+                    <td>{{ station.station_name }}</td>
+                    <td>{{ station.station_code }}</td>
+                    <td>{{ station.city }}</td>
+                    <td>{{ station.state }}</td>
+                    <td class="action-group">
+                        <a href="{{ url_for('stations', edit=station.id, search=search) }}" class="button ghost">Edit</a>
+                        <form method="post" action="{{ url_for('delete_station', station_id=station.id) }}">
+                            <button type="submit" class="button danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No station records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

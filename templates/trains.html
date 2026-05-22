@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Train Management{% endblock %}
+{% block page_title %}Train Management{% endblock %}
+{% block page_subtitle %}Add, update, and remove train records with quick search support.{% endblock %}
+{% block content %}
+<section class="content-grid two-column">
+    <div class="panel">
+        <div class="panel-header"><h3>{{ 'Update Train' if edit_train else 'Add Train' }}</h3></div>
+        <form method="post" action="{{ url_for('update_train', train_id=edit_train.id) if edit_train else url_for('trains') }}" class="panel-form">
+            <div class="form-grid">
+                <label><span>Train Number</span><input type="text" name="train_number" value="{{ edit_train.train_number if edit_train else '' }}" required></label>
+                <label><span>Train Name</span><input type="text" name="train_name" value="{{ edit_train.train_name if edit_train else '' }}" required></label>
+                <label><span>Train Type</span><input type="text" name="train_type" value="{{ edit_train.train_type if edit_train else '' }}" required></label>
+                <label><span>Total Coaches</span><input type="number" name="total_coaches" min="1" value="{{ edit_train.total_coaches if edit_train else '' }}" required></label>
+            </div>
+            <button type="submit" class="button primary">{{ 'Update Train' if edit_train else 'Add Train' }}</button>
+            {% if edit_train %}
+            <a href="{{ url_for('trains') }}" class="button ghost">Cancel Edit</a>
+            {% endif %}
+        </form>
+    </div>
+    <div class="panel">
+        <div class="panel-header"><h3>Search Trains</h3></div>
+        <form method="get" class="search-form">
+            <input type="text" name="search" value="{{ search }}" placeholder="Search by number, name, or type">
+            <button type="submit" class="button secondary">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h3>Train Records</h3></div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Train No.</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Coaches</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for train in trains %}
+                <tr>
+                    <td>{{ train.train_number }}</td>
+                    <td>{{ train.train_name }}</td>
+                    <td>{{ train.train_type }}</td>
+                    <td>{{ train.total_coaches }}</td>
+                    <td class="action-group">
+                        <a href="{{ url_for('trains', edit=train.id, search=search) }}" class="button ghost">Edit</a>
+                        <form method="post" action="{{ url_for('delete_train', train_id=train.id) }}">
+                            <button type="submit" class="button danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No train records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

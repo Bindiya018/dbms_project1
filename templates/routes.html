@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Route Management{% endblock %}
+{% block page_title %}Route Management{% endblock %}
+{% block page_subtitle %}Connect trains to source and destination stations with intermediate stops.{% endblock %}
+{% block content %}
+<section class="content-grid two-column">
+    <div class="panel">
+        <div class="panel-header"><h3>Create Route</h3></div>
+        <form method="post" class="panel-form">
+            <div class="form-grid">
+                <label>
+                    <span>Route Name</span>
+                    <input type="text" name="route_name" required>
+                </label>
+                <label>
+                    <span>Train</span>
+                    <select name="train_id" required>
+                        {% for train in trains %}
+                        <option value="{{ train.id }}">{{ train.train_number }} - {{ train.train_name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    <span>Source Station</span>
+                    <select name="source_station_id" required>
+                        {% for station in stations %}
+                        <option value="{{ station.id }}">{{ station.station_name }} ({{ station.station_code }})</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    <span>Destination Station</span>
+                    <select name="destination_station_id" required>
+                        {% for station in stations %}
+                        <option value="{{ station.id }}">{{ station.station_name }} ({{ station.station_code }})</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+            <label>
+                <span>Ordered Route Stops</span>
+                <select name="station_ids" multiple size="8" required class="multi-select">
+                    {% for station in stations %}
+                    <option value="{{ station.id }}">{{ station.station_name }} ({{ station.station_code }})</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <p class="helper-text">Hold Ctrl to select multiple stations in route order.</p>
+            <button type="submit" class="button primary">Create Route</button>
+        </form>
+    </div>
+    <div class="panel">
+        <div class="panel-header"><h3>Search Routes</h3></div>
+        <form method="get" class="search-form">
+            <input type="text" name="search" value="{{ search }}" placeholder="Search by route or train">
+            <button type="submit" class="button secondary">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h3>Route Records</h3></div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Route</th>
+                    <th>Train</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Intermediate Stations</th>
+                    <th>Total Stops</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for route in routes %}
+                <tr>
+                    <td>{{ route.route_name }}</td>
+                    <td>{{ route.train_number }} - {{ route.train_name }}</td>
+                    <td>{{ route.source_station }}</td>
+                    <td>{{ route.destination_station }}</td>
+                    <td>{{ route.intermediate_stations }}</td>
+                    <td>{{ route.stop_count }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('delete_route', route_id=route.id) }}">
+                            <button type="submit" class="button danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7">No route records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

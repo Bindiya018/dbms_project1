@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ booking.id }}{% endblock %}
+{% block page_title %}Ticket Generation{% endblock %}
+{% block page_subtitle %}Demo-ready digital ticket generated from booking data stored in SQLite.{% endblock %}
+{% block content %}
+<section class="ticket-card">
+    <div class="ticket-header">
+        <div>
+            <h3>Smart Railway E-Ticket</h3>
+            <p>Booking ID: #{{ booking.id }}</p>
+        </div>
+        <span class="table-badge">{{ booking.booking_status }}</span>
+    </div>
+    <div class="ticket-grid">
+        <div><span>Passenger</span><strong>{{ booking.passenger_name }}</strong></div>
+        <div><span>Age / Gender</span><strong>{{ booking.age }} / {{ booking.gender }}</strong></div>
+        <div><span>Train</span><strong>{{ booking.train_number }} - {{ booking.train_name }}</strong></div>
+        <div><span>Route</span><strong>{{ booking.route_name }}</strong></div>
+        <div><span>Journey</span><strong>{{ booking.source_station }} to {{ booking.destination_station }}</strong></div>
+        <div><span>Journey Date</span><strong>{{ booking.journey_date }}</strong></div>
+        <div><span>Coach / Seat</span><strong>{{ booking.coach_number }} / {{ booking.seat_number }}</strong></div>
+        <div><span>Fare</span><strong>Rs. {{ booking.fare_amount }}</strong></div>
+    </div>
+    <button onclick="window.print()" class="button primary">Print Ticket</button>
+</section>
+{% endblock %}

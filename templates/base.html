@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Railway Tracking{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% if session.get('admin_id') %}
+    <div class="page-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">SR</div>
+                <div>
+                    <h1>Smart Railway</h1>
+                    <p>Tracking and Management</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('trains') }}">Trains</a>
+                <a href="{{ url_for('stations') }}">Stations</a>
+                <a href="{{ url_for('routes') }}">Routes</a>
+                <a href="{{ url_for('schedules') }}">Schedules</a>
+                <a href="{{ url_for('tracking') }}">Live Tracking</a>
+                <a href="{{ url_for('passengers') }}">Passengers</a>
+                <a href="{{ url_for('bookings') }}">Bookings</a>
+                <a href="{{ url_for('sql_queries') }}">SQL Queries</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Logged in as</p>
+                <strong>{{ session.get('admin_name') }}</strong>
+                <a class="button secondary full-width" href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+                    <p>{% block page_subtitle %}College DBMS project dashboard{% endblock %}</p>
+                </div>
+            </header>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-stack">
+                {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% else %}
+    {% block auth_content %}{% endblock %}
+    {% endif %}
+    <script>
+        window.initialTrackingData = {{ tracking_payload | default([]) | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
